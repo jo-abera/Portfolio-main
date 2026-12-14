@@ -119,7 +119,13 @@ export default function AdminProjectEditor() {
         <Input label="Title" required value={form.title} onChange={set('title')} />
         <Input label="Slug (leave blank to auto-generate from title)" value={form.slug} onChange={set('slug')} />
         <Input label="Short Description" value={form.short_description} onChange={set('short_description')} />
-        <Textarea label="Full Description" rows={6} value={form.full_description} onChange={set('full_description')} />
+        <Textarea
+          label="Full Description"
+          rows={12}
+          value={form.full_description}
+          onChange={set('full_description')}
+          placeholder="Supports Markdown: ## headings, **bold**, bullet lists. Shown in a formatted card on the project page."
+        />
         <ImageUploader label="Featured Image" bucket="project-images" value={form.featured_image} onChange={(url) => setForm((f) => ({ ...f, featured_image: url }))} />
         <Input label="Category" value={form.category} onChange={set('category')} />
         <TagInput label="Technologies" value={form.technologies} onChange={(v) => setForm((f) => ({ ...f, technologies: v }))} />
